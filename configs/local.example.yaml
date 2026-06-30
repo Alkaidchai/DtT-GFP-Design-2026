@@ -1,0 +1,34 @@
+# Copy this file to configs/local.yaml (gitignored) and edit values.
+#
+# Settings here override configs/default.yaml.  Relative paths still
+# resolve against the REPOSITORY ROOT (the directory that contains the
+# gfp_design/ package), exactly like configs/default.yaml does.  See
+# gfp_design/paths.py for the binding contract.
+
+paths:
+  # Where you placed AAseqs_of_5_GFP_proteins_20260511.txt,
+  # GFP_data.xlsx, Exclusion_List.csv, and PDB / SSM files.
+  competition_dir: data/competition
+  out_dir: results
+  work_dir: work
+  cache_dir: .cache
+  hf_cache: .hf_cache
+  pdb_dir: /path/to/competition_data/pdbs
+  ssm_dir: /path/to/competition_data/ssm
+
+models:
+  proteinmpnn:
+    home: /path/to/ProteinMPNN
+    python_executable: python
+  thermompnn:
+    home: /path/to/ThermoMPNN
+  # Uncomment to use the smaller ESMC model for development.
+  # esmc:
+  #   repo: biohub/ESMC-600M
+  #   revision: 465f75840fee10acc8c0db104ae244d8abb9288e
+  #   dtype: bfloat16
+  #   batch_size: 4
+
+# Uncomment to override the team name written into the submission CSV.
+# team:
+#   name: YourTeamName

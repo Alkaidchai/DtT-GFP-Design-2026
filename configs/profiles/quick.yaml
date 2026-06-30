@@ -1,0 +1,17 @@
+# Smoke profile: smaller candidate budget, 600M ESMC, intended for
+# development. Runtime depends on hardware and is not asserted.
+#
+# Apply with:  gfp-design run --config configs/default.yaml --profile quick
+
+models:
+  esmc:
+    repo: biohub/ESMC-600M
+    revision: 465f75840fee10acc8c0db104ae244d8abb9288e
+    dtype: bfloat16
+    batch_size: 4
+
+candidates:
+  max_per_parent: {avGFP: 50, amacGFP: 50, cgreGFP: 50, ppluGFP: 50, sfGFP: 50}
+
+stage_b:
+  keep_per_parent: {avGFP: 25, amacGFP: 25, cgreGFP: 25, ppluGFP: 25, sfGFP: 25}

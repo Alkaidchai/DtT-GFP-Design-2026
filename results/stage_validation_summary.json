@@ -1,0 +1,72 @@
+{
+  "schema_version": "1",
+  "reference_descriptive": {
+    "schema_version": "1",
+    "source": "historical_day4_run",
+    "note": "Counts from the original scoring run are descriptive references only. A fresh run may produce different ESMC values and downstream rankings because the exact original ESMC software/runtime snapshot was not fully pinned.",
+    "stage_e_candidates_total": 10797,
+    "stage_e_with_min_2_tools": 10797,
+    "stage_e_with_3_tools_full_confidence": 8916,
+    "lane_assignment_counts": {
+      "NONE": 4471,
+      "L2.amacGFP": 2307,
+      "L2.ppluGFP": 1818,
+      "L1.avGFP": 1788,
+      "L3.avGFP": 242,
+      "L1.sfGFP": 171
+    },
+    "sfGFP_cross_filter_pass_over_total": [171, 1000],
+    "L3_thermo_gate_top_10pct_cutoff_rank": 25,
+    "L3_post_thermo_gate_count": 25,
+    "total_evidence_rows": 15,
+    "evidence_breakdown": {
+      "primary_top3_per_lane": 12,
+      "auxiliary_l3_supplement": 3
+    }
+  },
+  "current_run": {
+    "schema_version": "1",
+    "source": "public_pipeline_run",
+    "status": "not_yet_executed",
+    "stage_e_candidates_total": null,
+    "lane_assignment_counts": {},
+    "notes": "Populated by gfp_design.validation.write_stage_summary() after the user runs the public pipeline on competition data. Numerical outputs are NOT expected to match the historical reference counts above; see README for the ESMC reproducibility limitation."
+  },
+  "rrf": {
+    "k": 60,
+    "components": ["esmc", "mpnn", "thermo"],
+    "tool_rank_scope": "per_parent",
+    "lane_rank_scope": "per_parent_per_primary_lane",
+    "nan_rank_component": 0,
+    "direction": {
+      "esmc": "higher_is_better",
+      "mpnn": "lower_is_better",
+      "thermo": "lower_is_better"
+    }
+  },
+  "frozen_submission": {
+    "sha256": "92bc63355bce5b9286c8bcba907e8ef639bddbfa480699b0988a20fc5627b221",
+    "size_bytes": 1480,
+    "schema": ["Team_Name", "Seq_ID", "Sequence"],
+    "n_rows": 6,
+    "team_name": "DtT"
+  },
+  "thermompnn_nan_policy": "strict",
+  "metadata": {
+    "historical_score_bit_reproducible": false,
+    "historical_platform_snapshot_available": false,
+    "public_reference_implementation": true,
+    "public_reference_method": "ESMC masked-marginal scoring (sum of per-position log P(mutant|masked context) - log P(wildtype|masked context)) on a pinned local checkpoint",
+    "esmc_pinned_revision_default": "45b0fa5d7fb06faefbd5e3b89bdcef35d564e79a",
+    "esmc_pinned_revision_default_repo": "biohub/ESMC-6B",
+    "esmc_alt_revision": "465f75840fee10acc8c0db104ae244d8abb9288e",
+    "esmc_alt_repo": "biohub/ESMC-600M",
+    "thermompnn_nan_policy": "strict",
+    "selection_policy_audit": {
+      "lane_source_pool_audit": "passed",
+      "l1_avgfp_2_secondary_walk_audit": "passed",
+      "l3_hybrid_walk_audit": "passed",
+      "see": "docs/SELECTION_POLICY.md"
+    }
+  }
+}

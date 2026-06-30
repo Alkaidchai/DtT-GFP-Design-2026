@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+title: "gfp-design: GFP variant design pipeline with ESMC + ProteinMPNN + ThermoMPNN ranking"
+message: "If you use this software, please cite the following along with the upstream models."
+type: software
+authors:
+  - name: "DtT team"
+version: 0.4.0
+date-released: 2026-06-30
+license: MIT
+references:
+  - type: software
+    title: "ESM: protein language models from EvolutionaryScale"
+    authors:
+      - name: "EvolutionaryScale team"
+    year: 2024
+    repository-code: "https://github.com/evolutionaryscale/esm"
+    notes: "ESMC weights: biohub/ESMC-6B and biohub/ESMC-600M"
+  - type: article
+    title: "Robust deep learning-based protein sequence design using ProteinMPNN"
+    authors:
+      - family-names: "Dauparas"
+        given-names: "J."
+    journal: "Science"
+    year: 2022
+    doi: "10.1126/science.add2187"
+  - type: article
+    title: "ThermoMPNN: Thermostability prediction with a graph neural network"
+    authors:
+      - name: "Dieckhaus et al."
+    year: 2024
+    doi: "10.1073/pnas.2314853121"
